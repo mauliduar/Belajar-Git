@@ -1,0 +1,4 @@
+id_transaksi,tanggal,nominal_rupiah
+TRX001,2026-11-01,100000
+TRX002,2026-11-01,150000
+TRX003,2026-11-02,250000

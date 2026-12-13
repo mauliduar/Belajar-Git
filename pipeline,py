@@ -1,0 +1,19 @@
+"""Membaca transaksi sintetis, memvalidasi nominal, lalu merangkum penjualan."""
+import csv
+from pathlib import Path
+DATA_PATH = Path(__file__).resolve().parent / "data" / "penjualan.csv"
+def ringkas_penjualan(path=DATA_PATH):
+    with Path(path).open(encoding="utf-8", newline="") as file:
+        transaksi = list(csv.DictReader(file))
+    nominal = []
+    for nomor, baris in enumerate(transaksi, start=2):
+        try:
+            nilai = int(baris["nominal_rupiah"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"Baris {nomor}: nominal harus bilangan bulat") from error
+        if nilai < 0:
+            raise ValueError(f"Baris{nomor}: nominal tidak boleh negatif")
+        nominal.append(nilai)
+    return {"jumlah_transaksi": len(nominal), "total_penjualan": sum(nominal)}
+if __name__ == "__main__":
+    print(ringkas_penjualan())
